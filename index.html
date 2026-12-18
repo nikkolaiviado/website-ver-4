@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,17 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Viado</title>
     <style>
+        * {
+            box-sizing: border-box;
+        }
         body{
             background-color: #d6e9f5;
+            margin: 0;
+            padding: 20px;
         }
         #all{
             display:flex;
             flex-direction: column;
-            justify-self: center;
+            align-items: center;
             margin-top: 100px;
-        }#name0{
+            width: 100%;
+        }
+        #name0{
             display:flex;
             justify-content: center;
+            text-align: center;
             font-family: Arial, Helvetica, sans-serif;
             font-size: 50px;
         }
@@ -23,11 +32,15 @@
             display:flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             background-color: white;
             border-radius: 10px;
             border:1px solid black;
-            height: 400px;
-            width:600px;
+            min-height: 400px;
+            width: 600px;
+            max-width: 100%;
+            padding: 20px;
+            text-align: center;
         }
         #name{
             color:rgb(87, 87, 232);
@@ -52,11 +65,101 @@
             color:white;
             text-decoration: none;
             width:300px;
-            height:100px;
+            max-width: 100%;
+            min-height: 100px;
+            padding: 15px;
             border-radius: 30px;
             border:1px solid black;
             font-size:35px;
             font-family: Arial, Helvetica, sans-serif;   
+        }
+
+        /* Tablets */
+        @media (max-width: 800px) {
+            #all{
+                margin-top: 70px;
+            }
+            #name0{
+                font-size: 42px;
+            }
+            #box{
+                width: 550px;
+                min-height: 380px;
+            }
+            #name{
+                font-size: 38px;
+            }
+            #name2{
+                font-size: 22px;
+            }
+            #name3{
+                font-size: 18px;
+            }
+            #link{
+                font-size: 30px;
+                min-height: 85px;
+            }
+        }
+
+        /* Mobile phones */
+        @media (max-width: 600px) {
+            body{
+                padding: 15px;
+            }
+            #all{
+                margin-top: 50px;
+            }
+            #name0{
+                font-size: 35px;
+            }
+            #box{
+                width: 100%;
+                min-height: 350px;
+                padding: 15px;
+            }
+            #name{
+                font-size: clamp(25px, 7vw, 35px);
+            }
+            #name2{
+                font-size: 19px;
+                margin-top: -10px;
+            }
+            #name3{
+                font-size: 16px;
+                margin-top: -5px;
+            }
+            #link{
+                width: 80%;
+                min-height: 75px;
+                font-size: 27px;
+            }
+        }
+
+        /* Small mobile phones */
+        @media (max-width: 380px) {
+            #all{
+                margin-top: 30px;
+            }
+            #name0{
+                font-size: 30px;
+            }
+            #box{
+                padding: 12px;
+            }
+            #name{
+                font-size: 26px;
+            }
+            #name2{
+                font-size: 16px;
+            }
+            #name3{
+                font-size: 14px;
+            }
+            #link{
+                width: 90%;
+                min-height: 65px;
+                font-size: 23px;
+            }
         }
     </style>
 </head>
