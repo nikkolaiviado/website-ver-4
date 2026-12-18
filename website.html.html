@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Nikkolai Viado - Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luxurious+Roman&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300..700;1,300..700&family=Luxurious+Roman&display=swap" rel="stylesheet">
+    <style>
+        html{
+            scroll-behavior:smooth;
+        }
+        body{
+            margin:0;
+            padding-top:60px;
+            font-family: "Cormorant", serif;
+        }
+        #topbar{
+            display:flex;
+            align-items:center;
+            background-color:rgb(255,255,255);
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:60px;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        #logo{
+            margin:0;
+            font-size:30px;
+            font-family:"Luxurious Roman",serif;
+            margin-left:20px;
+        }
+        #left{
+            display:flex;
+            gap:30px;
+            margin-left:370px;
+        }
+        .left1:hover{
+            background-color:rgb(182,125,78);
+            color: white;
+            padding:5px 10px;
+            border-radius:15px;
+        }
+        .left1:active{
+            background-color:rgb(205,214,214);
+            border-radius:15px;
+        }
+        .left1{
+            font-size:25px;
+            font-family:"Luxurious Roman",serif;
+            text-decoration:none;
+            color:black;
+            transition:0.2s;
+        }
+        #animation{
+            animation:fadeIn 2s ease-in;
+        }
+        @keyframes fadeIn{
+            from{opacity:0;}
+            to{opacity:1;}
+        }
+        #nothing{
+            height:20px;
+            background-color:rgb(182,125,78);
+        }
+        #home{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            background-image:url("background1.jpg");
+            background-size:cover;
+            background-position:center;
+            height:350px;
+        }
+        #home h1{
+            display:flex;
+            text-align:center;
+            margin:0;
+            color:rgb(251,253,253);
+            font-family:"Luxurious Roman",serif;
+            font-size:50px;
+        }
+        #text{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding-top:5px;
+            text-shadow: 2px 2px #181212;
+        }
+        #me1{
+            margin-top:45px;
+            padding:10px;
+            background-color:white;
+            border:1px solid #ddd;
+            box-shadow:0 3px 8px rgba(0,0,0,0.2);
+        }
+        #nothing1{
+            height:300px;
+            background-color:rgb(205,214,214);
+        }
+        #about{
+            display:flex;
+            height:370px;
+            background-color:rgb(232,232,212);
+            margin-top:30px;
+            margin:0;
+        }
+        #s{
+            margin-left:18px;
+            color:rgb(71, 28, 18);
+        }
+        #text2{
+            width:370px;
+            font-size:21px;
+            margin-top:-15px;
+            margin-left:18px;
+        }
+        #aboutme{
+            width:25%;
+            margin-top:-20px;
+            box-sizing:border-box;
+            margin:0;
+        }
+        .line{
+            width:2px;
+            height:300px;
+            background-color:black;
+            margin-top:25px;
+        }
+        .aboutme2{
+            width:25%;
+            padding:20px;
+            box-sizing:border-box;
+            margin-top:-20px;
+        }
+        .arrow{
+            display:flex;
+            flex-direction:column;
+            gap:15px;
+            margin-top:-20px;
+        }
+        .arrow h4{
+            margin:0;
+            font-size:30px;
+            font-weight:normal;
+        }
+        .arrow span{
+            color:teal;
+            font-size:35px;
+            margin-right:10px;
+        }
+        #arrow1{
+            display:flex;
+            flex-direction:column;
+            margin-top:-25px;
+            gap:10px;
+        }
+        #arrow1 h4{
+            margin:0;
+            font-size:30px;
+            font-weight:normal;
+        }
+        #arrow1 span{
+            color:teal;
+            font-size:35px;
+            margin-right:10px;
+        }
+        #nothing2{
+            height:40px;
+            background-color:rgb(182,125,78);
+        }
+        #nothing3{
+            height:33px;
+            background-color:rgb(182,125,78);
+        }
+        #certificate{
+            height:350px;
+            background-color:rgb(255,240,245);
+            scroll-margin-top:60px;
+            overflow:hidden;
+            padding-top:20px;
+            box-sizing:border-box;
+        }
+        .certificate-slider{
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            gap:15px;
+        }
+        .certificate-window{
+            width:1200px;
+            overflow:hidden;
+        }
+        .certificate-track{
+            display:flex;
+            transition:transform 0.5s ease;
+        }
+        .certificate{
+            width:400px;
+            height:225px;
+            object-fit:cover;
+            padding:5px;
+            box-sizing:border-box;
+            cursor:zoom-in;
+            flex-shrink:0;
+        }
+        .certificate-button{
+            width:45px;
+            height:45px;
+            border:none;
+            border-radius:50%;
+            background-color:rgb(182,125,78);
+            color:white;
+            font-size:25px;
+            cursor:pointer;
+            flex-shrink:0;
+            transition:0.2s;
+        }
+        .certificate-button:hover{
+            background-color:rgb(150,95,55);
+            transform:scale(1.1);
+        }
+        .certificate-button:active{
+            transform:scale(0.9);
+        }
+        #certificateZoom{
+            display:none;
+            position:fixed;
+            z-index:2000;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background-color:rgba(0,0,0,0.8);
+            align-items:center;
+            justify-content:center;
+        }
+        #certificateZoom img{
+            max-width:90%;
+            max-height:90%;
+            object-fit:contain;
+            cursor:zoom-out;
+        }
+        .certificate-title {
+            text-align:center;
+            font-family:"Luxurious Roman",serif;
+            font-size:35px;
+            font-weight:bold;
+            margin:0 auto 25px auto;
+            padding-bottom:15px;
+            width:500px;
+            border-bottom:2px solid rgb(182,125,78);   
+        }
+        #nothing4{
+            height:20px;
+            background-color:rgb(182,125,78);
+        }
+        #title{
+            text-align:center;
+            font-family:"Luxurious Roman",serif;
+            font-size:35px;
+            font-weight:bold;
+            margin:0 auto 25px auto;
+            padding-bottom:15px;
+            width:500px;
+            border-bottom:2px solid rgb(182,125,78);
+            margin-top: -150px;
+        }
+        #resume{
+            display:flex;
+            align-items: center;
+            justify-content: center;
+            height:850px;
+            background-color:rgb(232,232,212);
+            margin:0;
+        }
+        #resumeimg{
+            margin-top: -10px;
+            width:1024px;
+            height:700px;
+        }
+        #resume1{
+            padding-top: 170px;
+            background-color: transparent;
+        }
+
+
+        /* Videos section */
+        #videos {
+            background-color: rgb(232,232,212);
+            padding: 50px 30px;
+            min-height: 450px;
+            box-sizing: border-box;
+            scroll-margin-top: 60px;
+        }
+        .video-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        .video-card {
+            flex: 1;
+            min-width: 0;
+            background-color: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid rgb(182,125,78);
+            text-align: center;
+        }
+        .video-card iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            height: auto;
+            border: none;
+            border-radius: 5px;
+            background-color: black;
+        }
+        .video-card h2 {
+            font-family: "Luxurious Roman", serif;
+            color: rgb(71,28,18);
+            font-size: 27px;
+            margin: 15px 0 5px;
+        }
+        .video-card p {
+            font-size: 19px;
+            color: #555;
+            margin: 5px 0;
+        }
+        @media (max-width: 800px) {
+            .video-container {
+                flex-direction: column;
+                max-width: 550px;
+            }
+            .video-card iframe {
+                max-height: 300px;
+            }
+        }
+
+        #blank5 {
+            scroll-margin-top: 60px;
+            background-color: rgb(232, 232, 212);
+            padding: 60px 20px;
+            box-sizing: border-box;
+        }
+        .contact-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .contact-grid {
+            display: flex;
+            gap: 40px;
+            align-items: stretch;
+        }
+        .contact-card {
+            flex: 1;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-top: 4px solid rgb(182, 125, 78);
+        }
+        .contact-card h2 {
+            font-family: "Luxurious Roman", serif;
+            font-size: 32px;
+            color: rgb(71, 28, 18);
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .contact-card p.intro {
+            font-size: 20px;
+            color: #555;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+        .custom-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group label {
+            font-family: "Luxurious Roman", serif;
+            font-size: 20px;
+            color: rgb(71, 28, 18);
+        }
+        .custom-form input, 
+        .custom-form textarea {
+            padding: 12px 16px;
+            font-family: "Cormorant", serif;
+            font-size: 19px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background-color: #fafafa;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+        .custom-form input:focus, 
+        .custom-form textarea:focus {
+            border-color: rgb(182, 125, 78);
+            box-shadow: 0 0 0 3px rgba(182, 125, 78, 0.15);
+            background-color: #ffffff;
+        }
+        .submit-btn {
+            background-color: rgb(182, 125, 78);
+            color: #ffffff;
+            border: none;
+            padding: 14px 28px;
+            font-family: "Luxurious Roman", serif;
+            font-size: 22px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.2s, transform 0.1s;
+            align-self: flex-start;
+            margin-top: 10px;
+        }
+        .submit-btn:hover {
+            background-color: rgb(150, 95, 55);
+        }
+        .submit-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .info-card {
+            flex: 0.8;
+            background-color: #ffffff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border-top: 4px solid rgb(182, 125, 78);
+        }
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+        .info-icon {
+            width: 45px;
+            height: 45px;
+            background-color: rgb(255, 240, 245);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: rgb(182, 125, 78);
+        }
+        .info-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: currentColor;
+        }
+        .info-details h3 {
+            font-family: "Luxurious Roman", serif;
+            font-size: 35px;
+            margin: 0 0 4px 0;
+            color: rgb(71, 28, 18);
+        }
+        .info-details p {
+            margin: 0;
+            font-size: 25px;
+            color: #555;
+            word-break: break-all;
+        }
+        .info-details a{
+            margin: 0;
+            font-size: 25px;
+            color: blue;
+            word-break: break-all;
+        }
+        .info-details a:hover{
+            margin: 0;
+            font-size: 25px;
+            word-break: break-all;
+            color:violet;
+        }
+        .info-details a:active{
+            margin: 0;
+            font-size: 25px;
+            word-break: break-all;
+            color:purple;
+        }
+        .social-links {
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .social-links h3 {
+            font-family: "Luxurious Roman", serif;
+            font-size: 22px;
+            color: rgb(71, 28, 18);
+            margin: 0 0 12px 0;
+        }
+        .social-buttons {
+            display: flex;
+            gap: 12px;
+        }
+        .social-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgb(232, 232, 212);
+            color: rgb(71, 28, 18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 18px;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .social-btn:hover {
+            background-color: rgb(182, 125, 78);
+            color: #ffffff;
+        }
+        #nothing5{
+            height:20px;
+            background-color:rgb(182,125,78);
+        }
+        .icon{
+            width:25px;
+            height:auto;
+        }
+        #nothing6{
+            height:20px;
+            background-color:rgb(182,125,78);
+        }
+
+        /* Responsive layout for phones, tablets, laptops, and large displays */
+        * {
+            box-sizing: border-box;
+        }
+        img, video {
+            max-width: 100%;
+        }
+        body {
+            overflow-x: hidden;
+            font-size: clamp(16px, 1.1vw, 21px);
+        }
+        #left {
+            margin-left: auto;
+            margin-right: 25px;
+            gap: clamp(12px, 1.6vw, 30px);
+            min-width: 0;
+        }
+        .left1 {
+            white-space: nowrap;
+            font-size: clamp(17px, 1.35vw, 25px);
+        }
+        #home {
+            min-height: 350px;
+            height: auto;
+            padding: 28px 20px 35px;
+        }
+        #home h1 {
+            font-size: clamp(30px, 4vw, 50px);
+        }
+        #me1 {
+            display: block;
+            width: min(300px, 70vw) !important;
+            max-width: 100%;
+            height: auto;
+        }
+        #about {
+            height: auto;
+            min-height: 370px;
+            padding: 30px clamp(18px, 3vw, 45px);
+            gap: 20px;
+            align-items: stretch;
+        }
+        #aboutme, .aboutme2 {
+            width: auto;
+            flex: 1 1 0;
+            min-width: 0;
+            margin: 0;
+            padding: 0 10px;
+        }
+        #text2 {
+            width: auto;
+            font-size: clamp(17px, 1.5vw, 21px);
+            line-height: 1.45;
+            margin: 0 0 15px;
+        }
+        .line {
+            flex: 0 0 2px;
+            height: auto;
+            min-height: 250px;
+            margin: 0;
+        }
+        .arrow, #arrow1 {
+            margin: 0;
+            gap: 12px;
+        }
+        .arrow h4, #arrow1 h4 {
+            font-size: clamp(18px, 1.7vw, 27px);
+            line-height: 1.25;
+        }
+        #arrow1 h4, #arrow1 h4[style] {
+            width: auto !important;
+        }
+        .arrow span, #arrow1 span {
+            font-size: 1.15em;
+        }
+        #certificate {
+            height: auto;
+            min-height: 300px;
+            padding: 25px 15px 35px;
+        }
+        .certificate-title, #title {
+            width: min(500px, 90%);
+            font-size: clamp(27px, 3vw, 35px);
+        }
+        .certificate-window {
+            width: min(1200px, calc(100% - 110px));
+        }
+        .certificate {
+            flex: 0 0 calc(100% / var(--visible-certificates, 3));
+            width: calc(100% / var(--visible-certificates, 3));
+            height: auto;
+            aspect-ratio: 16 / 9;
+            object-fit: contain;
+        }
+        #resume {
+            height: auto;
+            min-height: 0;
+            padding: 45px 20px;
+        }
+        #resume1 {
+            width: min(1200px, 100%);
+            padding: 0;
+        }
+        #title {
+            margin: 0 auto 25px;
+        }
+        #resumeimg {
+            display: block;
+            width: 100%;
+            max-width: 1024px;
+            height: auto;
+            margin: 0 auto;
+        }
+        .video-container {
+            width: 100%;
+        }
+        .contact-grid {
+            align-items: stretch;
+        }
+        .contact-card, .info-card {
+            min-width: 0;
+            padding: clamp(20px, 3vw, 40px);
+        }
+        .info-details p, .info-details a {
+            font-size: clamp(17px, 1.7vw, 25px);
+            overflow-wrap: anywhere;
+        }
+
+        @media (min-width: 1600px) {
+            .contact-wrapper, .video-container {
+                max-width: 1400px;
+            }
+            #about {
+                padding-left: max(45px, calc((100% - 1500px) / 2));
+                padding-right: max(45px, calc((100% - 1500px) / 2));
+            }
+        }
+
+        @media (max-width: 1000px) {
+            #topbar {
+                padding: 8px 15px;
+                height: auto;
+                min-height: 60px;
+                flex-wrap: wrap;
+            }
+            #logo {
+                margin-left: 5px;
+                font-size: 27px;
+            }
+            #left {
+                order: 2;
+                width: 100%;
+                margin: 5px 0 0;
+                padding: 5px 0 8px;
+                overflow-x: auto;
+                gap: 22px;
+                scrollbar-width: thin;
+            }
+            body {
+                padding-top: 105px;
+            }
+            #about {
+                flex-wrap: wrap;
+            }
+            #aboutme, .aboutme2 {
+                flex: 1 1 40%;
+            }
+            .line {
+                display: none;
+            }
+            .contact-grid {
+                gap: 22px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding-top: 100px;
+            }
+            #topbar {
+                min-height: 95px;
+            }
+            #left {
+                gap: 18px;
+            }
+            .left1 {
+                font-size: 18px;
+            }
+            #home {
+                min-height: 0;
+                padding: 35px 15px;
+            }
+            #home h1 {
+                font-size: clamp(28px, 7vw, 40px);
+            }
+            #text {
+                padding: 0;
+            }
+            #me1 {
+                margin-top: 25px;
+            }
+            #nothing1 {
+                height: 100px;
+            }
+            #about {
+                display: flex;
+                flex-direction: column;
+                gap: 28px;
+                padding: 28px 22px;
+            }
+            #aboutme, .aboutme2 {
+                width: 100%;
+                flex: none;
+                padding: 0;
+            }
+            #s {
+                margin-left: 0;
+            }
+            #text2 {
+                margin-left: 0;
+                font-size: 19px;
+            }
+            .arrow h4, #arrow1 h4 {
+                font-size: 22px;
+            }
+            #certificate {
+                padding-left: 8px;
+                padding-right: 8px;
+            }
+            .certificate-window {
+                width: calc(100% - 90px);
+            }
+            .certificate-button {
+                width: 36px;
+                height: 36px;
+                font-size: 20px;
+            }
+            .certificate {
+                padding: 3px;
+            }
+            #resume {
+                padding: 30px 12px;
+            }
+            #videos {
+                padding: 35px 15px;
+            }
+            .video-container {
+                flex-direction: column;
+                max-width: 550px;
+                gap: 20px;
+            }
+            .video-card h2 {
+                font-size: 25px;
+            }
+            .video-card p {
+                font-size: 18px;
+            }
+            #blank5 {
+                padding: 40px 15px;
+            }
+            .contact-grid {
+                flex-direction: column;
+            }
+            .contact-card, .info-card {
+                width: 100%;
+                padding: 24px 20px;
+            }
+            .contact-card h2, .info-details h3 {
+                font-size: 27px;
+            }
+            .contact-card p.intro {
+                font-size: 18px;
+            }
+            .info-item {
+                gap: 12px;
+            }
+            .info-icon {
+                width: 38px;
+                height: 38px;
+            }
+            .submit-btn {
+                align-self: stretch;
+            }
+        }
+
+        @media (max-width: 380px) {
+            #logo {
+                font-size: 24px;
+            }
+            #left {
+                gap: 15px;
+            }
+            .left1 {
+                font-size: 16px;
+            }
+            .certificate-window {
+                width: calc(100% - 82px);
+            }
+            .contact-card, .info-card {
+                padding: 20px 15px;
+            }
+        }
+
+    </style>
+</head>
+<body id="what">
+    <div id="topbar">
+        <h1 id="logo">VIADO</h1>
+        <div id="left">
+            <a href="#what" class="left1">Home</a>
+            <a href="#nothing2" class="left1">About</a>
+            <a href="#nothing3" class="left1">Certificates</a>
+            <a href="#nothing4" class="left1">Resume</a>
+            <a href="#blank2" class="left1">Services</a>
+            <a href="#videos" class="left1">Vlogs</a>
+            <a href="#blank4" class="left1">Works</a>
+            <a href="#blank5" class="left1">Contact</a>
+            <a href="#blank6" class="left1">Login</a>
+        </div>
+    </div>
+    <div id="nothing"></div>
+
+    <section id="home">
+        <div id="text">
+            <h1 id="animation">Hello my name is Viado<br>and welcome to my<br>Website!</h1>
+        </div>
+        <img src="me.jpg" style="width:300px;" id="me1" alt="Profile">
+    </section>
+    <div id="nothing1"></div>
+    <div id="nothing2"></div>
+
+    <section id="about">
+        <div id="aboutme">
+            <h1 id="s">About me:</h1>
+            <h4 id="text2">
+                Hi! My name is Nikkolai, and I am a student who is interested in computers, technology, and web development.
+                I enjoy learning how websites are created and experimenting with HTML, CSS, and JavaScript to bring my ideas to life.
+                I am always looking for opportunities to improve my skills, learn new things, and challenge myself with different projects.
+                This website is a collection of my work, interests, and progress as I continue learning and developing my skills.
+            </h4>
+        </div>
+        <div class="line"></div>
+        <div class="aboutme2">
+            <h1>Skills:</h1>
+            <div class="arrow">
+                <h4><span>↓</span>Playing guitar and piano</h4>
+                <h4><span>↓</span>Coding</h4>
+                <h4><span>↓</span>Communication</h4>
+                <h4><span>↓</span>Adaptability</h4>
+                <h4><span>↓</span>Computer literacy</h4>
+            </div>
+        </div>
+        <div class="line"></div>
+        <div class="aboutme2">
+            <h1>Education:</h1>
+            <div class="arrow">
+                <h4><span>↓</span>Elementry graduate</h4>
+                <h4><span>↓</span>Junior high graduate</h4>
+                <h4><span>↓</span>Currently in Senior high</h4>
+                <h4><span>↓</span>Aiming for IT course in college</h4>
+            </div>
+        </div>
+        <div class="line"></div>
+        <div class="aboutme2">
+            <h1>Interests:</h1>
+            <div id="arrow1">
+                <h4><span>↓</span>Learning songs and instruments</h4>
+                <h4><span>↓</span>Reading about history</h4>
+                <h4><span>↓</span>watching Anime</h4>
+                <h4 style="width:300px;"><span>↓</span>playing video games like "valorant" or "LoL" to name a few</h4>
+            </div>
+        </div>
+    </section>
+    <div id="nothing3"></div>
+
+    <section id="certificate">
+        <h1 class="certificate-title">Certificates:</h1>
+        <div class="certificate-slider">
+            <button class="certificate-button" onclick="previousCertificate()">←</button>
+            <div class="certificate-window">
+                <div class="certificate-track" id="certificateTrack">
+                    <img class="certificate" src="certi1.jpg" onclick="zoomCertificate(this.src)" alt="Certificate 1">
+                    <img class="certificate" src="certi2.jpg" onclick="zoomCertificate(this.src)" alt="Certificate 2">
+                    <img class="certificate" src="certi3.jpg" onclick="zoomCertificate(this.src)" alt="Certificate 3">
+                    <img class="certificate" src="certi4.jpg" onclick="zoomCertificate(this.src)" alt="Certificate 4">
+                </div>
+            </div>
+            <button class="certificate-button" onclick="nextCertificate()">→</button>
+        </div>
+    </section>
+    <div id="certificateZoom" onclick="closeCertificate()">
+        <img id="zoomedCertificate" alt="Zoomed view">
+    </div>
+    <div id="nothing4"></div>
+
+    <section id="resume">
+        <div id="resume1">
+            <h1 id="title">Resume:</h1>
+            <img src="resumeimg.png" id="resumeimg" alt="Resume">
+        </div>
+    </section>
+
+    <div id="nothing6"></div>
+
+    <section id="videos">
+        <h1 class="certificate-title">My Vlogs:</h1>
+        <div class="video-container" id="videoContainer"></div>
+    </section>
+
+    <div id="nothing5"></div>
+    <section id="blank5">
+        <div class="contact-wrapper">
+            <h1 class="certificate-title" style="margin-top: 0;">Contact Me:</h1>
+            <div class="contact-grid">
+                
+               
+                <div class="contact-card">
+                    <h2>Let's Connect</h2>
+                    <p class="intro">I'm always excited to discuss new opportunities, web development ideas, or answer any questions you have.</p>
+                    
+                    <form class="custom-form" onsubmit="event.preventDefault();">
+                        <div class="form-group">
+                            <label for="userName">Your Name *</label>
+                            <input type="text" id="userName" placeholder="Enter your full name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userEmail">Email Address *</label>
+                            <input type="email" id="userEmail" placeholder="e.g. name@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userMessage">Message *</label>
+                            <textarea id="userMessage" rows="5" placeholder="Write your message here..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="info-card">
+                    <div>
+                        <h2 style="margin-bottom: 25px;">Reach Out</h2>
+                        
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                                </svg>
+                            </div>
+                            <div class="info-details">
+                                <h3>Location</h3>
+                                <p>Cavite, Philippines</p>
+                            </div>
+                        </div>
+
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                                </svg>
+                            </div>
+                            <div class="info-details">
+                                <h3>Email:</h3>
+                                <a href="mailto:Nikkolaiviado16@gmail.com" id="">Nikkolaiviado16@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="social-links">
+                        <h3>Connect Socially</h3>
+                        <div class="social-buttons">
+                            <a href="https://acesse.one/E24JdSf" target="_blank" class="social-btn" aria-label="Facebook" >
+                                <img src="facebook.png" class="icon">
+                            </a>
+                            <a href="https://www.instagram.com/nikkolaiviado/"  target="_blank"  class="social-btn" aria-label="Instagram" >
+                                <img src="instagram.png" class="icon">
+                            </a>
+                            <a href="#" class="social-btn" aria-label="Skype" >
+                                <img src="skype.png" class="icon">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let currentCertificate=0;
+        const certificateTrack=document.getElementById("certificateTrack");
+        const totalCertificates=certificateTrack.children.length;
+        function visibleCertificates(){
+            if(window.innerWidth<=700) return 1;
+            if(window.innerWidth<=1000) return 2;
+            return 3;
+        }
+        function updateCarousel(){
+            const visible=visibleCertificates();
+            document.getElementById("certificate").style.setProperty("--visible-certificates",visible);
+            const itemWidth=certificateTrack.parentElement.clientWidth/visible;
+            certificateTrack.style.transform="translateX(-"+(currentCertificate*itemWidth)+"px)";
+        }
+        function nextCertificate(){
+            const maxIndex=Math.max(0,totalCertificates-visibleCertificates());
+            currentCertificate=currentCertificate>=maxIndex?0:currentCertificate+1;
+            updateCarousel();
+        }
+        function previousCertificate(){
+            const maxIndex=Math.max(0,totalCertificates-visibleCertificates());
+            currentCertificate=currentCertificate<=0?maxIndex:currentCertificate-1;
+            updateCarousel();
+        }
+        window.addEventListener("resize",updateCarousel);
+        window.addEventListener("load",updateCarousel);
+        function zoomCertificate(image){
+            document.getElementById("zoomedCertificate").src=image;
+            document.getElementById("certificateZoom").style.display="flex";
+        }
+        function closeCertificate(){
+            document.getElementById("certificateZoom").style.display="none";
+        }
+
+        const videoLinks = [
+            "https://www.youtube.com/embed/v3xo4Z8b6yM?si=PzgEa8nxG4uFjMJ4",
+            "https://www.youtube.com/embed/asrK6A8mx1Q?si=sxYOTcwP31GkzQMh",
+            "PASTE_VLOG_3_YOUTUBE_LINK_HERE"
+        ];
+        const videoTitles = ["Vlog 1", "Vlog 2", "Vlog 3"];
+        const videoDescriptions = [
+            "A day in a life.",
+            "A day in school",
+            "A day as a ict student."
+        ];
+        function getVideoID(link){
+            try{
+                const url=new URL(link);
+                if(url.hostname==="youtu.be" || url.hostname==="www.youtu.be"){
+                    return url.pathname.split("/").filter(Boolean)[0] || null;
+                }
+                if(url.hostname.endsWith("youtube.com") || url.hostname==="youtube-nocookie.com"){
+                    if(url.pathname==="/watch"){
+                        return url.searchParams.get("v");
+                    }
+                    const parts=url.pathname.split("/").filter(Boolean);
+                    if(["embed","shorts","live"].includes(parts[0])){
+                        return parts[1] || null;
+                    }
+                }
+                return null;
+            }catch{
+                return null;
+            }
+        }
+        function loadVideos(){
+            const videoContainer=document.getElementById("videoContainer");
+            videoLinks.forEach((link,index)=>{
+                const videoID=getVideoID(link);
+                const card=document.createElement("div");
+                card.className="video-card";
+                if(videoID){
+                   const iframe = document.createElement("iframe");
+                    iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(videoID);
+                    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+                    iframe.title=videoTitles[index];
+                    iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                    iframe.allowFullscreen=true;
+                    iframe.loading="lazy";
+                    card.appendChild(iframe);
+                }else{
+                    const message=document.createElement("p");
+                    message.textContent="Please add a valid YouTube video link in the videoLinks section.";
+                    card.appendChild(message);
+                }
+                const title=document.createElement("h2");
+                title.textContent=videoTitles[index];
+                const description=document.createElement("p");
+                description.textContent=videoDescriptions[index];
+                card.appendChild(title);
+                card.appendChild(description);
+                videoContainer.appendChild(card);
+            });
+        }
+        loadVideos();
+    </script>
+</body>
+</html>
